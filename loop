@@ -1,0 +1,31 @@
+      let dados = [];
+
+      
+      while (true) {
+        let entrada = prompt("Digite um nome (ou 'sair' para encerrar):");
+
+        if (!entrada) {
+          alert("Digite algo válido!");
+          continue;
+        }
+
+        if (entrada.toLowerCase().trim() === "sair") {
+          break;
+        }
+
+        dados.push(entrada.trim());
+      }
+
+      
+      let listaSaida = "=== Lista de Dados com Índices ===\n";
+      for (let i = 0; i < dados.length; i++) {
+        listaSaida += (i + 1) + ": " + dados[i] + "\n";
+      }
+      document.getElementById("lista").textContent = listaSaida;
+
+      
+      let mensagensSaida = "=== Mensagens Personalizadas ===\n";
+      for (let nome of dados) {
+        mensagensSaida += "Bem-vindo(a), " + nome + "!\n";
+      }
+      document.getElementById("mensagens").textContent = mensagensSaida;
